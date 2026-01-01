@@ -28,7 +28,7 @@ class text:
         
     def text_maker(self):
         self.blank = tk.Text(root, padx=self.padx, pady=self.pady,  width=self.width, height=self.height)
-        self.blank.grid(row=self.row, column=self.column)
+        self.blank.grid(row=self.row, column=self.column, sticky="s")
         
 #버튼 클래스 만들기
 class button:
@@ -51,11 +51,14 @@ def save():
     save_all = {"제목": save_title, "내용": save_content}
     #저장완료 문구
     messagebox.showinfo("저장완료", "저장되었습니다.")
+    # 전부 삭제
+    txt1.blank.delete("1.0", tk.END)
+    txt2.blank.delete("1.0", tk.END)
     
 title_label = label("제목: ", 0, 0)
 title_label.maker()
 
-txt1 = text(1, 1, 20, 1, 0, 1)
+txt1 = text(1, 1, 50, 1, 0, 1)
 txt1.text_maker()
 
 x_label = label(" ", 1, 0)
