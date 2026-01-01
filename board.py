@@ -29,6 +29,19 @@ class text:
         txt = tk.Text(root, padx=self.padx, pady=self.pady,  width=self.width, height=self.height)
         txt.grid(row=self.row, column=self.column)
         
+#버튼 클래스 만들기
+class button:
+    def __init__(self, _text, _row, _column):
+        self.text =_text
+        self.row = _row
+        self.column = _column
+        
+    def but_maker(self):
+        btn = tk.Button(root, text=self.text)
+        btn.grid(row=self.row, column=self.column)
+
+
+
 title_label = label("제목: ", 0, 0)
 title_label.maker()
 
