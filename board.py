@@ -13,7 +13,7 @@ class label:
         
     def maker(self):
         label = tk.Label(root, text=self.text)
-        label.grid(row=self.row, column=self.column)
+        label.grid(row=self.row, column=self.column, sticky="n")
     
 #입력칸 클래스 만들기
 class text:
@@ -36,11 +36,9 @@ class button:
         self.row = _row
         self.column = _column
         
-    def but_maker(self):
+    def bnt_maker(self):
         btn = tk.Button(root, text=self.text)
         btn.grid(row=self.row, column=self.column)
-
-
 
 title_label = label("제목: ", 0, 0)
 title_label.maker()
@@ -48,10 +46,15 @@ title_label.maker()
 txt1 = text(1, 1, 20, 1, 0, 1)
 txt1.text_maker()
 
-txt2 = text(50,50, 20, 5, 1, 1)
+x_label = label(" ", 1, 0)
+
+in_label2 = label("내용: ", 2, 0)
+in_label2.maker()
+
+txt2 = text(0,0, 50, 50, 2, 1)
 txt2.text_maker()
 
-in_label2 = label("내용: ", 1, 0)
-in_label2.maker()
+btn1 = button("저장", 3, 3)
+btn1.bnt_maker()
 
 root.mainloop()
