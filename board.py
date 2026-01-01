@@ -24,27 +24,29 @@ class text:
         self.height = _height
         self.row = _row
         self.column = _column
+        self.blank = None
         
     def text_maker(self):
-        txt = tk.Text(root, padx=self.padx, pady=self.pady,  width=self.width, height=self.height)
-        txt.grid(row=self.row, column=self.column)
+        self.blank = tk.Text(root, padx=self.padx, pady=self.pady,  width=self.width, height=self.height)
+        self.blank.grid(row=self.row, column=self.column)
         
 #버튼 클래스 만들기
 class button:
-    def __init__(self, _text, _row, _column):
+    def __init__(self, _text, _command, _row, _column):
         self.text =_text
+        self.command= _command
         self.row = _row
         self.column = _column
         
     def bnt_maker(self):
-        btn = tk.Button(root, text=self.text)
+        btn = tk.Button(root, text=self.text, command=self.command)
         btn.grid(row=self.row, column=self.column)
 #저장될 공간
 blank = []
 #저장 누르면 문서 저장하기
 def save():
-    save_title = txt1.get("1.0","end-1c")
-    save_content = txt2.get("1.0","end-1c")
+    save_title = txt1.blank.get("1.0","end-1c")
+    save_content = txt2.blank.get("1.0","end-1c")
     
     save_all = {"제목": save_title, "내용": save_content}
     #저장완료 문구
@@ -64,7 +66,7 @@ in_label2.maker()
 txt2 = text(0,0, 50, 50, 2, 1)
 txt2.text_maker()
 
-btn1 = button("저장", 3, 3)
+btn1 = button("저장", save, 3, 3)
 btn1.bnt_maker()
 
 root.mainloop()
