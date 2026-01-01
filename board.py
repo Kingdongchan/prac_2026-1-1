@@ -39,11 +39,16 @@ class button:
     def bnt_maker(self):
         btn = tk.Button(root, text=self.text)
         btn.grid(row=self.row, column=self.column)
-
+#저장될 공간
+blank = []
 #저장 누르면 문서 저장하기
 def save():
     save_title = txt1.get("1.0","end-1c")
     save_content = txt2.get("1.0","end-1c")
+    
+    save_all = {"제목": save_title, "내용": save_content}
+    #저장완료 문구
+    messagebox.showinfo("저장완료", "저장되었습니다.")
     
 title_label = label("제목: ", 0, 0)
 title_label.maker()
