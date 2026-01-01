@@ -40,6 +40,11 @@ class button:
         btn = tk.Button(root, text=self.text)
         btn.grid(row=self.row, column=self.column)
 
+#저장 누르면 문서 저장하기
+def save():
+    save_title = txt1.get("1.0","end-1c")
+    save_content = txt2.get("1.0","end-1c")
+    
 title_label = label("제목: ", 0, 0)
 title_label.maker()
 
